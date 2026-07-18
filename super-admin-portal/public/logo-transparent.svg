@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 140 300 220" fill="none">
+  <!-- A -->
+  <path d="M145 280 L195 160 L245 280" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M167 245 L223 245" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+  
+  <!-- H -->
+  <path d="M265 160 L265 280" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+  <path d="M325 160 L325 280" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+  <path d="M265 220 L325 220" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+  
+  <!-- Dot -->
+  <circle cx="350" cy="277" r="5" fill="#ffffff" />
+  
+  <!-- Text -->
+  <text x="250" y="340" font-family="'Outfit', 'Inter', 'Segoe UI', sans-serif" font-size="22" font-weight="300" fill="#ffffff" text-anchor="middle" letter-spacing="10">ACADEMIC HUB</text>
+</svg>

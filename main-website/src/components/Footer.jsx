@@ -1,4 +1,3 @@
-import { GraduationCap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const FacebookIcon = () => (
@@ -21,8 +20,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
-              <div className="logo-icon" style={{ width: 36, height: 36, fontSize: 16 }}><GraduationCap size={20} /></div>
-              <div className="logo-text" style={{ fontSize: 18 }}>AcademicHub</div>
+              <img src="/logo-transparent.svg" alt="Academic Hub Logo" style={{ height: '32px', display: 'block' }} />
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.6, marginBottom: 24, maxWidth: 300 }}>
               Your Gateway to Academic Excellence. Providing premium online education and resources for students across Pakistan.

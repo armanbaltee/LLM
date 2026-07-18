@@ -16,7 +16,9 @@ export default function Login({ onLogin }) {
     <div className="login-page">
       <div className="login-card">
         <div className="login-logo">
-          <div className="login-logo-icon">AH</div>
+          <div className="login-logo-icon">
+            <img src="/logo-icon.svg" alt="AH." style={{ width: '36px', height: '36px' }} />
+          </div>
           <h1>Academic Hub</h1>
           <p>academichubpk.com</p>
         </div>

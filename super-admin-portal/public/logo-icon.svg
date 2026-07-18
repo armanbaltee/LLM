@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 10 190 120" fill="none">
+  <!-- A -->
+  <path d="M20 120 L60 20 L100 120" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M38 92 L82 92" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+  
+  <!-- H -->
+  <path d="M120 20 L120 120" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+  <path d="M170 20 L170 120" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+  <path d="M120 70 L170 70" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+  
+  <!-- Dot -->
+  <circle cx="190" cy="117" r="4.5" fill="currentColor" />
+</svg>

@@ -20,7 +20,9 @@ export default function Sidebar({ activePage, setActivePage }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
-        <div className="logo-icon">AH</div>
+        <div className="logo-icon">
+          <img src="/logo-icon.svg" alt="AH." style={{ width: '26px', height: '26px' }} />
+        </div>
         <div className="logo-text">
           <span className="logo-name">Academic Hub</span>
           <span className="logo-role">Teacher Portal</span>
