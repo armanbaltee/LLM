@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useState } from 'react';
+import AnimatedBackground from './components/AnimatedBackground';
 import Login from './pages/Login';
 import Sidebar from './components/Sidebar';
 import TopNav from './components/TopNav';
@@ -17,7 +18,9 @@ export default function App() {
   const [activePage, setActivePage] = useState('Dashboard');
   if (!isLoggedIn) return <Login onLogin={() => setIsLoggedIn(true)} />;
   return (
-    <div className="app-layout">
+    <>
+      <AnimatedBackground />
+      <div className="app-layout">
       <Sidebar activePage={activePage} setActivePage={setActivePage} />
       <div className="main-content">
         <TopNav activePage={activePage} />
@@ -35,6 +38,7 @@ export default function App() {
           </Routes>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

@@ -1,40 +1,67 @@
-import { Play, ArrowRight, CheckCircle, Users, BookOpen, Star, Sparkles, MessageSquare } from 'lucide-react';
+import { Play, ArrowRight, CheckCircle, Users, BookOpen, Star, Sparkles, MessageSquare, Video } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
+
+const TYPEWRITER_TEXT = 'Academic Excellence';
+const TYPE_SPEED   = 80;   // ms per character while typing
+const DELETE_SPEED = 40;   // ms per character while deleting
+const PAUSE_AFTER  = 2200; // ms pause when fully typed
+const PAUSE_BEFORE = 600;  // ms pause before retyping
 
 export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
 
+  // ── Typewriter ──────────────────────────────────────
+  const [displayed, setDisplayed] = useState('');
+  const [phase, setPhase]         = useState('typing'); // 'typing' | 'pausing' | 'deleting' | 'waiting'
+  const timeoutRef = useRef(null);
+
+  useEffect(() => {
+    const schedule = (fn, delay) => { timeoutRef.current = setTimeout(fn, delay); };
+
+    if (phase === 'typing') {
+      if (displayed.length < TYPEWRITER_TEXT.length) {
+        schedule(() => setDisplayed(TYPEWRITER_TEXT.slice(0, displayed.length + 1)), TYPE_SPEED);
+      } else {
+        schedule(() => setPhase('pausing'), PAUSE_AFTER);
+      }
+    } else if (phase === 'pausing') {
+      schedule(() => setPhase('deleting'), 0);
+    } else if (phase === 'deleting') {
+      if (displayed.length > 0) {
+        schedule(() => setDisplayed(prev => prev.slice(0, -1)), DELETE_SPEED);
+      } else {
+        schedule(() => setPhase('waiting'), PAUSE_BEFORE);
+      }
+    } else if (phase === 'waiting') {
+      schedule(() => setPhase('typing'), 0);
+    }
+
+    return () => clearTimeout(timeoutRef.current);
+  }, [displayed, phase]);
+  // ────────────────────────────────────────────────────
+
   return (
     <>
       {/* Hero Section */}
-      <section className="section" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: 140 }}>
+      <section className="section" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: 140, justifyContent: 'center' }}>
         <div className="hero-bg"></div>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 60, alignItems: 'center' }}>
-          <div>
-            <div className="badge badge-cyan" style={{ marginBottom: 24, fontSize: 13, padding: '8px 16px' }}><Sparkles size={14}/> Top Online LMS in Pakistan</div>
-            <h1 className="heading-xl">Your Gateway to <br/><span className="gradient-text">Academic Excellence</span></h1>
-            <p className="text-lead">Master your subjects with premium live classes, recorded lectures, and comprehensive notes. Join thousands of students scoring top grades across Pakistan.</p>
-            <div style={{ display: 'flex', gap: 16 }}>
-              <a href="#enroll" className="btn btn-primary" style={{ padding: '16px 36px', fontSize: 18 }}>Start Learning <ArrowRight size={20}/></a>
-              <Link to="/courses" className="btn btn-secondary" style={{ padding: '16px 36px', fontSize: 18 }}><Play size={20}/> View Courses</Link>
-            </div>
-            
-            <div style={{ display: 'flex', gap: 32, marginTop: 48, borderTop: '1px solid var(--border)', paddingTop: 32 }}>
-              <div><div style={{ fontSize: 32, fontWeight: 900, color: 'var(--cyan)' }}>25k+</div><div style={{ fontSize: 13, color: 'var(--text-muted)', fontWeight: 600 }}>Active Students</div></div>
-              <div><div style={{ fontSize: 32, fontWeight: 900, color: 'var(--blue)' }}>120+</div><div style={{ fontSize: 13, color: 'var(--text-muted)', fontWeight: 600 }}>Expert Teachers</div></div>
-              <div><div style={{ fontSize: 32, fontWeight: 900, color: 'var(--purple)' }}>4.9/5</div><div style={{ fontSize: 13, color: 'var(--text-muted)', fontWeight: 600 }}>Average Rating</div></div>
-            </div>
+        <div className="container" style={{ maxWidth: 800, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div className="badge badge-cyan" style={{ marginBottom: 24, fontSize: 13, padding: '8px 16px' }}><Sparkles size={14} /> Top Online LMS in Pakistan</div>
+          <h1 className="heading-xl">Your Gateway to <br />
+            <span className="gradient-text-animated typewriter-text">{displayed}</span>
+            <span className="typewriter-cursor">|</span>
+          </h1>
+          <p className="text-lead" style={{ margin: '0 auto 32px', maxWidth: 640 }}>Master your subjects with premium live classes, recorded lectures, and comprehensive notes. Join thousands of students scoring top grades across Pakistan.</p>
+          <div style={{ display: 'flex', gap: 16, justifyContent: 'center' }}>
+            <a href="#enroll" className="btn btn-primary" style={{ padding: '16px 36px', fontSize: 18 }}>Start Learning <ArrowRight size={20} /></a>
+            <Link to="/courses" className="btn btn-secondary" style={{ padding: '16px 36px', fontSize: 18 }}><Play size={20} /> View Courses</Link>
           </div>
-          
-          <div style={{ position: 'relative' }}>
-            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, var(--cyan), var(--purple))', borderRadius: 30, transform: 'rotate(4deg)', zIndex: 0, opacity: 0.3, filter: 'blur(10px)' }}></div>
-            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1200" alt="Students studying" style={{ width: '100%', borderRadius: 30, position: 'relative', zIndex: 1, border: '1px solid rgba(255,255,255,0.1)' }} />
-            
-            <div className="glass-card" style={{ position: 'absolute', bottom: -30, left: -40, zIndex: 2, padding: '16px 24px', display: 'flex', alignItems: 'center', gap: 16 }}>
-              <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><CheckCircle size={24} color="#fff" /></div>
-              <div><div style={{ fontWeight: 800, fontSize: 18 }}>Guaranteed Results</div><div style={{ fontSize: 13, color: 'var(--text-muted)' }}>Based on past exams</div></div>
-            </div>
+
+          <div style={{ display: 'flex', gap: 48, justifyContent: 'center', marginTop: 64, borderTop: '1px solid var(--border)', paddingTop: 32, width: '100%', maxWidth: 600 }}>
+            <div><div style={{ fontSize: 32, fontWeight: 900, color: 'var(--cyan)' }}>25k+</div><div style={{ fontSize: 13, color: 'var(--text-muted)', fontWeight: 600 }}>Active Students</div></div>
+            <div><div style={{ fontSize: 32, fontWeight: 900, color: 'var(--blue)' }}>120+</div><div style={{ fontSize: 13, color: 'var(--text-muted)', fontWeight: 600 }}>Expert Teachers</div></div>
+            <div><div style={{ fontSize: 32, fontWeight: 900, color: 'var(--purple)' }}>4.9/5</div><div style={{ fontSize: 13, color: 'var(--text-muted)', fontWeight: 600 }}>Average Rating</div></div>
           </div>
         </div>
       </section>
@@ -46,7 +73,7 @@ export default function Home() {
             <h2 className="heading-lg">Featured <span className="gradient-text">Programs</span></h2>
             <p className="text-lead" style={{ fontSize: 16 }}>Browse our most popular courses for FBISE, Punjab Board, and A/O Levels.</p>
           </div>
-          
+
           <div className="grid-3">
             {[
               { t: '10th Grade Full Syllabus (FBISE)', i: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=800', s: 'Science Group', r: 4.8 },
@@ -62,8 +89,8 @@ export default function Home() {
                   </div>
                   <h3 style={{ fontSize: 20, marginBottom: 16 }}>{c.t}</h3>
                   <div style={{ display: 'flex', gap: 16, color: 'var(--text-secondary)', fontSize: 13, marginBottom: 24 }}>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Video size={16}/> Live + Recorded</span>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><BookOpen size={16}/> PDF Notes</span>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Video size={16} /> Live + Recorded</span>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><BookOpen size={16} /> PDF Notes</span>
                   </div>
                   <button className="btn btn-primary" style={{ width: '100%' }}>Enroll Now</button>
                 </div>
@@ -77,13 +104,13 @@ export default function Home() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="section" id="about" style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
+      <section className="section" id="about" style={{ borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'center' }}>
             <div>
               <h2 className="heading-lg">Why Study with <span className="gradient-text">AcademicHub?</span></h2>
               <p className="text-lead">We understand the challenges students face in Pakistan. Power outages, internet issues, and lack of quality resources. We've built our platform to overcome these barriers.</p>
-              
+
               <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
                 {[
                   { t: 'Live & Recorded Lectures', d: 'Never miss a class. All live sessions are recorded and available 24/7.', i: <Play size={24} color="var(--cyan)" /> },
@@ -109,7 +136,7 @@ export default function Home() {
       <div className="chatbot-fab" onClick={() => setChatOpen(!chatOpen)}>
         {chatOpen ? <span style={{ fontSize: 28, fontWeight: 900 }}>×</span> : <MessageSquare size={28} />}
       </div>
-      
+
       {chatOpen && (
         <div className="glass-card" style={{ position: 'fixed', bottom: 120, right: 40, width: 360, zIndex: 100, padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', height: 450, boxShadow: '0 20px 50px rgba(0,0,0,0.8)' }}>
           <div style={{ background: 'linear-gradient(135deg, var(--purple), var(--cyan))', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12 }}>
