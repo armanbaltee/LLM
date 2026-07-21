@@ -1,6 +1,9 @@
 import { Play, ArrowRight, CheckCircle, Users, BookOpen, Star, Sparkles, MessageSquare, Video } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
+import BorderGlow from '../components/BorderGlow';
+import TextPressure from '../components/TextPressure';
+import CursorGrid from '../components/CursorGrid';
 
 const TYPEWRITER_TEXT = 'Academic Excellence';
 const TYPE_SPEED   = 80;   // ms per character while typing
@@ -44,10 +47,43 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <section className="section" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: 140, justifyContent: 'center' }}>
-        <div className="hero-bg"></div>
-        <div className="container" style={{ maxWidth: 800, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <section className="section" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: 140, justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+          <CursorGrid
+            cellSize={55}
+            color="#8b5cf6"
+            radius={180}
+            falloff="smooth"
+            holdTime={350}
+            fadeDuration={600}
+            lineWidth={1}
+            maxOpacity={0.7}
+            fillOpacity={0.08}
+            gridOpacity={0.02}
+            cellRadius={6}
+            clickPulse={true}
+            pulseSpeed={800}
+          />
+        </div>
+        <div className="hero-bg" style={{ zIndex: 1 }}></div>
+        <div className="container" style={{ position: 'relative', zIndex: 2, maxWidth: 800, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div className="badge badge-cyan" style={{ marginBottom: 24, fontSize: 13, padding: '8px 16px' }}><Sparkles size={14} /> Top Online LMS in Pakistan</div>
+          
+          <div style={{ position: 'relative', width: '100%', maxWidth: '800px', height: '130px', margin: '0 auto 20px' }}>
+            <TextPressure
+              text="ACADEMIC HUB"
+              flex={true}
+              alpha={true}
+              stroke={false}
+              width={true}
+              weight={true}
+              italic={true}
+              textColor="#ffffff"
+              minFontSize={36}
+              flexFactor={0.70}
+            />
+          </div>
+
           <h1 className="heading-xl">Your Gateway to <br />
             <span className="gradient-text-animated typewriter-text">{displayed}</span>
             <span className="typewriter-cursor">|</span>
@@ -80,7 +116,20 @@ export default function Home() {
               { t: 'FSc Pre-Medical Part 1', i: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=800', s: 'Medical', r: 4.9 },
               { t: 'O-Level Mathematics (D)', i: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&q=80&w=800', s: 'Cambridge', r: 4.7 }
             ].map((c, i) => (
-              <div key={i} className="course-card">
+              <BorderGlow
+                key={i}
+                className="course-card"
+                edgeSensitivity={30}
+                glowColor="190 90 60"
+                backgroundColor="rgba(255, 255, 255, 0.04)"
+                borderRadius={20}
+                glowRadius={40}
+                glowIntensity={1.0}
+                coneSpread={25}
+                animated={true}
+                colors={['#00d4ff', '#1e6fff', '#7c3aed']}
+                style={{ overflow: 'visible' }}
+              >
                 <img src={c.i} alt={c.t} className="course-img" />
                 <div className="course-body">
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
@@ -94,7 +143,7 @@ export default function Home() {
                   </div>
                   <button className="btn btn-primary" style={{ width: '100%' }}>Enroll Now</button>
                 </div>
-              </div>
+              </BorderGlow>
             ))}
           </div>
           <div style={{ textAlign: 'center', marginTop: 40 }}>

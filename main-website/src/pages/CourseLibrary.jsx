@@ -1,4 +1,5 @@
-import { Search, Star, Video, BookOpen } from 'lucide-react';
+import { Star, Video, BookOpen } from 'lucide-react';
+import { GooeySearchBar } from '../components/ui/animated-search-bar';
 
 const courses = [
   { t: '10th Grade Full Syllabus (FBISE)', i: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=800', s: 'Science', r: 4.8 },
@@ -17,9 +18,8 @@ export default function CourseLibrary() {
           <h1 className="heading-lg">Course <span className="gradient-text">Library</span></h1>
           <p className="text-lead" style={{ fontSize: 16 }}>Find the perfect course for your board and grade level.</p>
           
-          <div style={{ maxWidth: 600, margin: '30px auto', display: 'flex', gap: 12 }}>
-            <input type="text" placeholder="Search for subjects, grades, or boards..." style={{ flex: 1, padding: '16px 24px', borderRadius: 99, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', fontSize: 16, outline: 'none' }} />
-            <button className="btn btn-primary" style={{ padding: '0 32px' }}><Search size={20} /></button>
+          <div style={{ display: 'flex', justifyContent: 'center', margin: '30px auto', minHeight: '60px' }}>
+            <GooeySearchBar />
           </div>
           
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>

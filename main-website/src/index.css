@@ -1,4 +1,9 @@
-/* ACADEMIC HUB – MAIN WEBSITE – Global CSS */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 *,
 *::before,
 *::after {
@@ -31,7 +36,7 @@
   --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   --shadow-glow: 0 0 30px rgba(0, 212, 255, 0.35);
   --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  font-family: 'Outfit', sans-serif;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 html,
@@ -80,7 +85,7 @@ h6 {
 }
 
 .heading-xl {
-  font-size: clamp(3rem, 6vw, 5rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
   font-weight: 500;
   letter-spacing: -2px;
   margin-bottom: 24px;
@@ -107,14 +112,20 @@ h6 {
 }
 
 .gradient-text {
-  color: #00f0ff;
-  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6), 0 0 15px #000, 0 2px 5px #000;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
 }
 
 /* Academic Excellence animated text */
 .gradient-text-animated {
-  color: #00f0ff;
-  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6), 0 0 15px #000, 0 2px 5px #000;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
   animation: floatText 3s ease-in-out infinite;
   display: inline-block;
 }
@@ -180,15 +191,17 @@ h6 {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6, #00d4ff);
+  background-size: 150% 150%;
   color: #fff;
-  box-shadow: 0 8px 25px rgba(30, 111, 255, 0.3);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.35);
+  transition: all 0.3s ease;
 }
 
 .btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 35px rgba(30, 111, 255, 0.5);
-  filter: brightness(1.1);
+  background-position: right center;
+  box-shadow: 0 12px 35px rgba(139, 92, 246, 0.55);
 }
 
 .btn-secondary {
@@ -666,10 +679,10 @@ h6 {
    transparent so the video shows through
    ───────────────────────────────────────────────── */
 
-/* Body and html must be transparent to show fixed canvas */
+/* Body and html background set to primary theme dark color */
 html,
 body {
-  background: transparent !important;
+  background: var(--bg-primary) !important;
 }
 
 /* Sections: transparent background so they merge with background animation */

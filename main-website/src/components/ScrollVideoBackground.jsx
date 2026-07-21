@@ -69,13 +69,19 @@ export default function ScrollVideoBackground() {
     window.addEventListener('resize', updateSize);
 
     /* ── Preload every frame into Image objects ── */
+    if (FRAME_COUNT === 0) {
+      setIsLoaded(true);
+      return;
+    }
+
     let loaded = 0;
     const images = new Array(FRAME_COUNT);
 
     framePaths.forEach((src, i) => {
       const img = new Image();
       img.src = src;
-      img.onload = () => {
+      
+      const handleImageLoad = () => {
         loaded++;
         setLoadProgress(Math.round((loaded / FRAME_COUNT) * 100));
         if (loaded === FRAME_COUNT) {
@@ -83,6 +89,13 @@ export default function ScrollVideoBackground() {
           renderFrame(0);
         }
       };
+
+      img.onload = handleImageLoad;
+      img.onerror = () => {
+        console.warn(`Failed to load frame: ${src}`);
+        handleImageLoad();
+      };
+      
       images[i] = img;
     });
 
