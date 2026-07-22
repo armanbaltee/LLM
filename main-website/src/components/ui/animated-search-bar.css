@@ -74,6 +74,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -97,7 +98,8 @@
   display: flex;
   flex-direction: column;
   gap: 0px;
-  z-index: -5; /* Sit behind/under the main input for gooey bleed */
+  z-index: -5;
+  /* Sit behind/under the main input for gooey bleed */
   pointer-events: none;
 }
 

@@ -1,5 +1,6 @@
-import { Star, Video, BookOpen } from 'lucide-react';
-import { GooeySearchBar } from '../components/ui/animated-search-bar';
+import { useState } from 'react';
+import { Star, Video, BookOpen, Search } from 'lucide-react';
+import BorderGlow from '../components/BorderGlow';
 
 const courses = [
   { t: '10th Grade Full Syllabus (FBISE)', i: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=800', s: 'Science', r: 4.8 },
@@ -11,6 +12,27 @@ const courses = [
 ];
 
 export default function CourseLibrary() {
+  const [searchText, setSearchText] = useState('');
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const filteredCourses = courses.filter(c => {
+    const matchesSearch = c.t.toLowerCase().includes(searchText.toLowerCase()) || 
+                          c.s.toLowerCase().includes(searchText.toLowerCase());
+    if (activeCategory === 'All') return matchesSearch;
+    
+    // Normalize categories to match course tags
+    const categoryMap = {
+      'Matric (Science)': 'Science',
+      'Matric (Arts)': 'Arts',
+      'FSc Pre-Medical': 'Medical',
+      'FSc Pre-Engineering': 'Engineering',
+      'ICS': 'Computer',
+      'O/A Levels': 'Cambridge'
+    };
+    const targetTag = categoryMap[activeCategory];
+    return matchesSearch && c.s === targetTag;
+  });
+
   return (
     <div style={{ paddingTop: 100, minHeight: '100vh' }}>
       <div className="container" style={{ paddingBottom: 100 }}>
@@ -18,19 +40,50 @@ export default function CourseLibrary() {
           <h1 className="heading-lg">Course <span className="gradient-text">Library</span></h1>
           <p className="text-lead" style={{ fontSize: 16 }}>Find the perfect course for your board and grade level.</p>
           
-          <div style={{ display: 'flex', justifyContent: 'center', margin: '30px auto', minHeight: '60px' }}>
-            <GooeySearchBar />
+          <div style={{ maxWidth: 600, margin: '30px auto', overflow: 'visible' }}>
+            <BorderGlow
+              edgeSensitivity={20}
+              glowColor="139 92 246"
+              backgroundColor="rgba(255, 255, 255, 0.03)"
+              borderRadius={99}
+              glowRadius={30}
+              glowIntensity={1.0}
+              coneSpread={30}
+              animated={true}
+              colors={['#00d4ff', '#1e6fff', '#7c3aed']}
+              style={{ overflow: 'visible' }}
+            >
+              <div style={{ display: 'flex', width: '100%', alignItems: 'center', padding: '4px 6px 4px 20px', gap: 12 }}>
+                <input
+                  type="text"
+                  placeholder="Search courses..."
+                  value={searchText}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  style={{ flex: 1, padding: '12px 0', background: 'transparent', border: 'none', color: '#fff', fontSize: 16, outline: 'none' }}
+                />
+                <button className="btn btn-primary" style={{ borderRadius: 99, height: 46, padding: '0 28px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Search size={20} />
+                </button>
+              </div>
+            </BorderGlow>
           </div>
           
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-            {['All', 'Matric (Science)', 'Matric (Arts)', 'FSc Pre-Medical', 'FSc Pre-Engineering', 'ICS', 'O/A Levels'].map((cat, i) => (
-               <button key={cat} className={`btn ${i===0 ? 'btn-primary' : 'btn-secondary'}`} style={{ padding: '8px 20px', fontSize: 14 }}>{cat}</button>
+            {['All', 'Matric (Science)', 'Matric (Arts)', 'FSc Pre-Medical', 'FSc Pre-Engineering', 'ICS', 'O/A Levels'].map((cat) => (
+               <button 
+                 key={cat} 
+                 onClick={() => setActiveCategory(cat)}
+                 className={`btn ${activeCategory === cat ? 'btn-primary' : 'btn-secondary'}`} 
+                 style={{ padding: '8px 20px', fontSize: 14 }}
+               >
+                 {cat}
+               </button>
             ))}
           </div>
         </div>
 
         <div className="grid-3">
-          {courses.map((c, i) => (
+          {filteredCourses.map((c, i) => (
             <div key={i} className="course-card">
               <img src={c.i} alt={c.t} className="course-img" />
               <div className="course-body">
@@ -40,8 +93,8 @@ export default function CourseLibrary() {
                 </div>
                 <h3 style={{ fontSize: 20, marginBottom: 16 }}>{c.t}</h3>
                 <div style={{ display: 'flex', gap: 16, color: 'var(--text-secondary)', fontSize: 13, marginBottom: 24 }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Video size={16}/> Live + Recorded</span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><BookOpen size={16}/> PDF Notes</span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Video size={16} /> Live + Recorded</span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><BookOpen size={16} /> PDF Notes</span>
                 </div>
                 <button className="btn btn-primary" style={{ width: '100%' }}>View Details</button>
               </div>
